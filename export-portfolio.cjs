@@ -1,0 +1,14 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const d = require("./data.js");
+let text = "# Support Desk Portfolio\n\nIndependent practice work. All customer messages and metrics below are fictional.\n\n## Sample replies\n";
+for (const c of d.cases) text += "\n### "+c.id+" — "+c.subject+"\n\n**Channel:** "+c.channel+"\n\n**Message:** "+c.message+"\n\n**Reply draft**\n\n"+c.reply+"\n\nSource: "+d.sources[c.source]+"\n";
+text += "\n## Help center drafts\n";
+for (const a of d.articles) text += "\n### "+a.title+"\n\n"+a.body+"\n\nSource: "+d.sources[a.source]+"\n";
+text += "\n## Simulated engineering handoff\n\n**Title:** Help search stays empty after clearing a query\n\n**Environment:** Local demonstration only.\n\n**Steps:** Search for Platforms, then clear the search field.\n\n**Expected:** All three sample articles reappear.\n\n**Actual in the simulation:** The list remains empty.\n\n**Impact:** Readers cannot browse the list after clearing a query.\n\n**Suggested priority:** Normal.\n\n**Evidence:** Run the reproduction in the workspace and compare expected behavior.\n";
+text += "\n## Hypothetical status update\n\nInvestigating reports that help search results do not reappear after clearing a query. Browsing the help page directly remains available. We’ll share an update when we have more information.\n";
+text += "\n## Fictional monthly insights\n\n";
+for (const r of [...d.monthly].sort((a,b)=>b.count-a.count)) text += "- "+r.topic+" — "+r.count+"\n";
+text += "\n**Suggested follow-up:** Clarify usage and plan limits first, then review provider links.\n";
+fs.writeFileSync(path.join(__dirname,"PORTFOLIO.md"),text);
+console.log("Portfolio written.");
