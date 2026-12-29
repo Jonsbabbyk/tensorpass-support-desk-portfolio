@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support Desk Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="mark">S</span><div><strong>Support Desk</strong><small>Portfolio workspace</small></div></div>
+      <nav aria-label="Workspace sections" id="nav">
+        <button data-page="inbox" class="active">Inbox <span id="inbox-count">5</span></button>
+        <button data-page="help">Help center</button>
+        <button data-page="handoff">Issue handoff</button>
+        <button data-page="status">Status updates</button>
+        <button data-page="insights">Monthly insights</button>
+      </nav>
+      <div class="sidebar-note">Independent portfolio<br>All customer cases are fictional.</div>
+    </aside>
+    <main>
+      <header class="top"><span>TensorPass support practice</span><span class="pill">Demo workspace</span></header>
+      <div id="content"></div>
+    </main>
+  </div>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
